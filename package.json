@@ -1,0 +1,57 @@
+{
+  "name": "simple-notes",
+  "displayName": "Simple Notes",
+  "description": "轻量级笔记插件，在 VS Code 中快速创建和管理 Markdown 笔记",
+  "version": "0.1.0",
+  "publisher": "simple-notes",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onView:simpleNotes.view"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simpleNotes.newNote",
+        "title": "Note: New Note"
+      },
+      {
+        "command": "simpleNotes.openNotes",
+        "title": "Note: Open Notes"
+      },
+      {
+        "command": "simpleNotes.deleteAllNotes",
+        "title": "Note: Delete All Notes"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "simpleNotes",
+          "title": "Simple Notes",
+          "icon": "$(notebook)"
+        }
+      ]
+    },
+    "views": {
+      "simpleNotes": [
+        {
+          "type": "webview",
+          "id": "simpleNotes.view",
+          "name": "笔记"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+*.DS_Store
+._.DS_Store
+.AppleDouble
+.LSOverride
+
+# 常见的IDE配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+node_modules
+out
+*.vsix
+.vscode-test/
